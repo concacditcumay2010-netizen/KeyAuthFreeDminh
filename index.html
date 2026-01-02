@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ Thống Get Key Tự Động</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f4; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Hệ Thống Lấy Key API</h2>
+    <p>Nhấn vào nút bên dưới để vượt link và nhận Key của bạn.</p>
+    <button onclick="generateLink()">Lấy Key Ngay</button>
+    <p id="status"></p>
+</div>
+
+<script>
+    const API_TOKEN = '686743fd8988f25f2e355b6c';
+    
+    // Danh sách 100 key của bạn (Ví dụ mẫu)
+    const keyList = [
+        "dminh820-dhj",
+        "dminh820-abc",
+        "dminh820-xyz"
+        // Bạn có thể thêm đủ 100 key vào đây
+    ];
+
+    function generateLink() {
+        // Chọn ngẫu nhiên 1 key từ danh sách
+        const randomKey = keyList[Math.floor(Math.random() * keyList.length)];
+        
+        // Link đích: Nơi bạn hiển thị Key cho người dùng sau khi vượt link
+        // Ở đây mình ví dụ chuyển tiếp đến một trang hiển thị key đơn giản
+        const targetUrl = `https://yourusername.github.io/get-key/show-key.html?key=${randomKey}`;
+
+        document.getElementById('status').innerText = "Đang tạo link, vui lòng đợi...";
+
+        // Gọi API Link4M (Sử dụng Proxy nếu gặp lỗi CORS trên trình duyệt)
+        const link4mApi = `https://link4m.com/api-shorten/v2?api=${API_TOKEN}&url=${encodeURIComponent(targetUrl)}`;
+
+        fetch(link4mApi)
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success") {
+                    window.location.href = data.shortenedUrl;
+                } else {
+                    alert("Lỗi tạo link: " + data.message);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Không thể kết nối API Link4M. Hãy kiểm tra lại Token.");
+            });
+    }
+</script>
+
+</body>
+</html>
+let keys = [];
+for (let i = 1; i <= 100; i++) {
+    keys.push(`dminh820-key${i}`);
+}
+console.log(JSON.stringify(keys));
+  
